@@ -455,43 +455,13 @@ export default function App() {
         </div>
       </header>
 
-      <section className="hero-panel">
-        <div className="hero-copy">
-          <span className="eyebrow">Image help</span>
-          <h2>What images can you use with GateFlow?</h2>
-          <p>
-            Tell the dashboard which stadium, gate, or event images are available. Use a simple description or paste an image URL — the UI will stay clean and user-friendly.
-          </p>
-          <form className="image-request-form" onSubmit={handleImageRequestSubmit}>
-            <input
-              className="image-request-input"
-              type="text"
-              placeholder="e.g. stadium hero shot, gate entrance photo, venue map"
-              value={imageNote}
-              onChange={(e) => setImageNote(e.target.value)}
-            />
-            <button className="image-request-btn" type="submit" disabled={!imageNote.trim()}>
-              Save image details
-            </button>
-          </form>
-          {imageRequestAnswer ? (
-            <div className="image-request-feedback">
-              <strong>Thanks! You can use:</strong>
-              <p>{imageRequestAnswer}</p>
-            </div>
-          ) : null}
-        </div>
-
-        <div className="image-request-grid">
-          {IMAGE_REQUESTS.map(({ title, detail, icon: Icon }) => (
-            <div className="image-request-card" key={title}>
-              <div className="image-request-icon">
-                <Icon size={18} />
-              </div>
-              <h3>{title}</h3>
-              <p>{detail}</p>
-            </div>
-          ))}
+      <section className="hero-banner">
+        <div className="hero-image-wrapper">
+          <img src="/stadium-hero.png" alt="Stadium Hero" className="hero-image" />
+          <div className="hero-overlay">
+            <h2>Command Center Overview</h2>
+            <p>Live monitoring of stadium capacity and crowd flow.</p>
+          </div>
         </div>
       </section>
 
