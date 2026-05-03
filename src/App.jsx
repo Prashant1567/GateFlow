@@ -420,7 +420,7 @@ export default function App() {
             <Shield size={22} />
           </div>
           <div>
-            <h1 className="header-title">CricLens Command</h1>
+            <h1 className="header-title">GateFlow</h1>
             <p className="header-subtitle">Apple-style stadium advisory dashboard</p>
           </div>
         </div>
