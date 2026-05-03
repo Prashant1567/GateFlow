@@ -173,6 +173,8 @@ export default function App() {
   ]);
   const [userInput, setUserInput] = useState('');
   const [postType, setPostType] = useState('fan');
+  const [imageNote, setImageNote] = useState('');
+  const [imageRequestAnswer, setImageRequestAnswer] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [scoreInput, setScoreInput] = useState(() => localStorage.getItem('cricbuzzMatchId') || '');
   const [activeMatchId, setActiveMatchId] = useState(() => localStorage.getItem('cricbuzzMatchId') || '');
@@ -189,6 +191,15 @@ export default function App() {
 
   function addLog(msg, level = 'info') {
     setAgentLog((prev) => [...prev, { time: new Date().toLocaleTimeString(), msg, level }]);
+  }
+
+  function handleImageRequestSubmit(event) {
+    event.preventDefault();
+    const trimmed = imageNote.trim();
+    if (!trimmed) return;
+    setImageRequestAnswer(trimmed);
+    setImageNote('');
+    addLog('User provided image preferences.', 'info');
   }
 
   const fetchCricbuzzScore = useCallback(async () => {
@@ -446,13 +457,31 @@ export default function App() {
 
       <section className="hero-panel">
         <div className="hero-copy">
-          <span className="eyebrow">Visual setup needed</span>
-          <h2>Send me these images and I can place them into the interface.</h2>
+          <span className="eyebrow">Image help</span>
+          <h2>What images can you use with GateFlow?</h2>
           <p>
-            Best choices: real stadium hero photo, each gate photo, a venue map, and any event or sponsor branding.
-            Use clear landscape images where possible so the dashboard stays premium in both light and dark mode.
+            Tell the dashboard which stadium, gate, or event images are available. Use a simple description or paste an image URL — the UI will stay clean and user-friendly.
           </p>
+          <form className="image-request-form" onSubmit={handleImageRequestSubmit}>
+            <input
+              className="image-request-input"
+              type="text"
+              placeholder="e.g. stadium hero shot, gate entrance photo, venue map"
+              value={imageNote}
+              onChange={(e) => setImageNote(e.target.value)}
+            />
+            <button className="image-request-btn" type="submit" disabled={!imageNote.trim()}>
+              Save image details
+            </button>
+          </form>
+          {imageRequestAnswer ? (
+            <div className="image-request-feedback">
+              <strong>Thanks! You can use:</strong>
+              <p>{imageRequestAnswer}</p>
+            </div>
+          ) : null}
         </div>
+
         <div className="image-request-grid">
           {IMAGE_REQUESTS.map(({ title, detail, icon: Icon }) => (
             <div className="image-request-card" key={title}>
